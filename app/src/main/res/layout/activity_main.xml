@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Header -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="56dp">
+        <TextView
+            android:id="@+id/brand_kimo"
+            android:text="kimo"
+            android:textColor="#E11D48"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/brand_tv"
+            android:text="Tv"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/btn_service_chip"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/chip_bg"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:minHeight="36dp"
+            android:layout_marginEnd="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/change_service"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp">
+            <TextView
+                android:id="@+id/service_chip_text"
+                android:text="@string/all_services"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="120dp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_header_watchlist"
+            android:src="@android:drawable/btn_star_big_off"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/watchlist"
+            android:tint="@color/text_primary"
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+        <ImageButton
+            android:id="@+id/btn_header_settings"
+            android:src="@android:drawable/ic_menu_manage"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/settings"
+            android:tint="@color/text_primary"
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- HOME -->
+        <ScrollView
+            android:id="@+id/tab_home"
+            android:visibility="visible"
+            android:fillViewport="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:orientation="vertical"
+                android:paddingBottom="24dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <FrameLayout
+                    android:id="@+id/hero_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="420dp">
+                    <ImageView
+                        android:id="@+id/hero_image"
+                        android:scaleType="centerCrop"
+                        android:background="@color/surface"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null" />
+                    <View
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/hero_gradient"
+                        android:layout_width="match_parent"
+                        android:layout_height="260dp" />
+                    <LinearLayout
+                        android:layout_gravity="bottom"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+                        <LinearLayout
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:id="@+id/hero_service"
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:textAllCaps="true"
+                                android:letterSpacing="0.05"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:id="@+id/hero_dot"
+                                android:text=" • "
+                                android:textColor="@color/text_muted"
+                                android:textSize="11sp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                            <TextView
+                                android:id="@+id/hero_rating"
+                                android:textColor="#E11D48"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/hero_title"
+                            android:textColor="@color/text_primary"
+                            android:textStyle="bold"
+                            android:textSize="30sp"
+                            android:maxLines="2"
+                            android:ellipsize="end"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/hero_meta"
+                            android:textColor="@color/text_muted"
+                            android:textSize="13sp"
+                            android:layout_marginTop="4dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                        <TextView
+                            android:id="@+id/hero_overview"
+                            android:textColor="@color/text_muted"
+                            android:textSize="13sp"
+                            android:maxLines="3"
+                            android:ellipsize="end"
+                            android:layout_marginTop="8dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                        <LinearLayout
+                            android:orientation="horizontal"
+                            android:layout_marginTop="14dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:id="@+id/hero_play"
+                                android:text="@string/play"
+                                android:textColor="#071019"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:gravity="center"
+                                android:background="@drawable/btn_accent_rounded"
+                                android:paddingStart="22dp"
+                                android:paddingEnd="22dp"
+                                android:minHeight="44dp"
+                                android:layout_marginEnd="10dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp" />
+                            <TextView
+                                android:id="@+id/hero_more"
+                                android:text="More info"
+                                android:textColor="@color/text_primary"
+                                android:textStyle="bold"
+                                android:textSize="14sp"
+                                android:gravity="center"
+                                android:background="@drawable/chip_bg"
+                                android:paddingStart="18dp"
+                                android:paddingEnd="18dp"
+                                android:minHeight="44dp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="44dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <LinearLayout android:id="@+id/home_rows" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+                <ProgressBar
+                    android:id="@+id/home_loading"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="24dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/home_error"
+                    android:visibility="gone"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:padding="24dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/home_retry"
+                    android:visibility="gone"
+                    android:text="@string/retry"
+                    android:textColor="#071019"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/btn_accent_rounded"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:minHeight="44dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- MOVIES -->
+        <LinearLayout
+            android:id="@+id/tab_movies"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <TextView
+                android:text="@string/movies"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="4dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/movies_subtitle"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <ProgressBar android:id="@+id/movies_loading" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/movies_error" android:visibility="gone" android:textColor="@color/text_muted" android:gravity="center" android:padding="24dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/movies_retry" android:visibility="gone" android:text="@string/retry" android:textColor="#071019" android:textStyle="bold" android:gravity="center" android:layout_gravity="center_horizontal" android:background="@drawable/btn_accent_rounded" android:paddingStart="24dp" android:paddingEnd="24dp" android:minHeight="44dp" android:layout_width="wrap_content" android:layout_height="44dp"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/movies_grid"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:clipToPadding="false"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <!-- TV -->
+        <LinearLayout
+            android:id="@+id/tab_tv"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <TextView
+                android:text="@string/tv_shows"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="4dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <TextView
+                android:id="@+id/tv_subtitle"
+                android:textColor="@color/text_muted"
+                android:textSize="13sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <ProgressBar android:id="@+id/tv_loading" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tv_error" android:visibility="gone" android:textColor="@color/text_muted" android:gravity="center" android:padding="24dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/tv_retry" android:visibility="gone" android:text="@string/retry" android:textColor="#071019" android:textStyle="bold" android:gravity="center" android:layout_gravity="center_horizontal" android:background="@drawable/btn_accent_rounded" android:paddingStart="24dp" android:paddingEnd="24dp" android:minHeight="44dp" android:layout_width="wrap_content" android:layout_height="44dp"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/tv_grid"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:clipToPadding="false"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <!-- SEARCH -->
+        <LinearLayout
+            android:id="@+id/tab_search"
+            android:visibility="gone"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <TextView
+                android:text="@string/search"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:textSize="22sp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+            <EditText
+                android:id="@+id/search_input"
+                android:hint="@string/search_hint"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:background="@drawable/chip_bg"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:minHeight="48dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="8dp"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+            <LinearLayout
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:layout_marginBottom="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView android:id="@+id/search_scope_all" android:text="All" android:textStyle="bold" android:textSize="13sp" android:paddingStart="14dp" android:paddingEnd="14dp" android:gravity="center" android:minHeight="36dp" android:background="@drawable/btn_accent_rounded" android:textColor="#071019" android:layout_marginEnd="8dp" android:layout_width="wrap_content" android:layout_height="36dp"/>
+                <TextView android:id="@+id/search_scope_service" android:text="My service" android:textStyle="bold" android:textSize="13sp" android:paddingStart="14dp" android:paddingEnd="14dp" android:gravity="center" android:minHeight="36dp" android:background="@drawable/chip_bg" android:textColor="@color/text_primary" android:layout_width="wrap_content" android:layout_height="36dp"/>
+            </LinearLayout>
+            <ProgressBar android:id="@+id/search_loading" android:visibility="gone" android:layout_gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/search_message" android:text="@string/search_prompt" android:textColor="@color/text_muted" android:gravity="center" android:padding="24dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:id="@+id/search_retry" android:visibility="gone" android:text="@string/retry" android:textColor="#071019" android:textStyle="bold" android:gravity="center" android:layout_gravity="center_horizontal" android:background="@drawable/btn_accent_rounded" android:paddingStart="24dp" android:paddingEnd="24dp" android:minHeight="44dp" android:layout_width="wrap_content" android:layout_height="44dp"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/search_grid"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:clipToPadding="false"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <!-- DISCOVER -->
+        <ScrollView
+            android:id="@+id/tab_discover"
+            android:visibility="gone"
+            android:fillViewport="true"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:text="@string/discover"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    android:textSize="22sp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:text="Choose your streaming service. We’ll show movies and TV available on it."
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="16dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <LinearLayout
+                    android:id="@+id/service_list"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+                <TextView
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:layout_marginTop="20dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/border" />
+
+    <!-- Bottom nav -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:orientation="horizontal"
+        android:background="@color/surface"
+        android:layout_width="match_parent"
+        android:layout_height="60dp">
+        <TextView android:id="@+id/nav_home" style="@style/NavItem" android:text="@string/home" android:drawableTop="@android:drawable/ic_menu_view" />
+        <TextView android:id="@+id/nav_movies" style="@style/NavItem" android:text="@string/movies" android:drawableTop="@android:drawable/ic_media_play" />
+        <TextView android:id="@+id/nav_tv" style="@style/NavItem" android:text="@string/tv_shows" android:drawableTop="@android:drawable/ic_menu_slideshow" />
+        <TextView android:id="@+id/nav_search" style="@style/NavItem" android:text="@string/search" android:drawableTop="@android:drawable/ic_menu_search" />
+        <TextView android:id="@+id/nav_discover" style="@style/NavItem" android:text="@string/discover" android:drawableTop="@android:drawable/ic_menu_compass" />
+    </LinearLayout>
+</LinearLayout>
